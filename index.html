@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#063c2e">
+  <meta name="description" content="Nida & Akmal invite you to celebrate their wedding on 31 December 2026.">
+  <title>Nida &amp; Akmal | Wedding Invitation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #063c2e;
+      --gold: #edd39d;
+      --cream: #f8f3e7;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--green);
+      color: var(--cream);
+      font: 1rem/1.6 Georgia, serif;
+      text-align: center;
+    }
+
+    .cover {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(100%, 620px);
+      aspect-ratio: 2 / 3;
+      margin: auto;
+      padding: clamp(18px, 5vw, 36px) 16px 0;
+      overflow: hidden;
+      background: #493529;
+    }
+    .cover::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background: url("photo.jpg") center / cover no-repeat;
+      content: "";
+    }
+    .cover::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(to bottom, #21150fbd 0%, #21150f73 22%, transparent 46%);
+      content: "";
+    }
+
+    .arabic { margin: 0; font-size: clamp(1.2rem, 4vw, 1.8rem); }
+    .label {
+      font: 600 0.85rem/1.5 system-ui, sans-serif;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .cover .label { margin: 0.8rem 0 0; }
+    h1, h2 { font-weight: normal; line-height: 1.1; }
+    h1 {
+      margin: 0.2em 0;
+      color: var(--gold);
+      font-size: clamp(2.2rem, 10vw, 4.5rem);
+      text-shadow: 0 2px 14px #21150f99;
+    }
+    h2 { margin: 0.35em 0 0.7em; font-size: clamp(2rem, 7vw, 3rem); }
+
+    .button {
+      display: inline-block;
+      margin: 0.65rem 0.25rem;
+      padding: 0.75rem 1.3rem;
+      border: 1px solid #d5b875;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--green);
+      font: 650 0.9rem/1.3 system-ui, sans-serif;
+      text-decoration: none;
+    }
+    .button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+    .details {
+      background: var(--cream);
+      color: var(--green);
+      padding: 3.5rem 1rem;
+    }
+    .card {
+      max-width: 520px;
+      margin: 0 auto 1rem;
+      padding: 1.5rem 1rem;
+      border: 1px solid #ba9b5e;
+      border-radius: 64px 64px 8px 8px;
+    }
+    .card p { margin: 0.25rem 0; }
+    .card .value { font-size: 1.35rem; }
+    #countdown {
+      font: 500 clamp(1rem, 4.4vw, 1.4rem)/1.6 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .dua { max-width: 580px; margin: auto; padding: 3.5rem 1.25rem; }
+    .dua h2 { color: var(--gold); }
+
+    @media (max-width: 380px) {
+      .cover { padding-top: 16px; }
+      .cover .label { margin-top: 0.55rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="cover" id="cover" aria-labelledby="couple">
+      <p class="arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="label">A wedding invitation</p>
+      <h1 id="couple">Nida &amp; Akmal</h1>
+      <a class="button" href="#details">Open Invitation</a>
+    </section>
+
+    <section class="details" id="details" aria-labelledby="wedding">
+      <p class="label">With the blessings of Allah</p>
+      <h2 id="wedding">Our Wedding</h2>
+
+      <div class="card">
+        <p class="label">Date</p>
+        <p class="value"><time datetime="2026-12-31">Thursday, 31 December 2026</time></p>
+      </div>
+      <div class="card">
+        <p class="label">Time</p>
+        <p class="value"><time datetime="2026-12-31T16:00:00+05:30">4:00 PM IST</time></p>
+      </div>
+      <div class="card">
+        <p class="label">Venue</p>
+        <p class="value">Pulinjoli House</p>
+        <a class="button" href="https://maps.app.goo.gl/LgeokvWa2BQhKv5X9?g_st=ic" target="_blank" rel="noopener noreferrer">Open Directions</a>
+      </div>
+
+      <p class="label">Counting down to our day</p>
+      <p id="countdown" aria-live="polite">31 December 2026 at 4:00 PM IST</p>
+      <a class="button" href="#dua">Read the dua</a>
+    </section>
+
+    <section class="dua" id="dua" aria-labelledby="prayer">
+      <h2 id="prayer">A prayer for the couple</h2>
+      <p>May Allah bless this union with love, mercy, peace and barakah.</p>
+      <p>Please remember the couple and their families in your duas.</p>
+      <a class="button" href="#cover">Back to the invitation</a>
+    </section>
+  </main>
+
+  <script>
+    const weddingTime = Date.parse("2026-12-31T16:00:00+05:30");
+    const countdown = document.getElementById("countdown");
+
+    function updateCountdown() {
+      const remaining = weddingTime - Date.now();
+      if (remaining <= 0) {
+        countdown.textContent = "The celebration has begun.";
+        return;
+      }
+
+      const seconds = Math.floor(remaining / 1000);
+      const days = Math.floor(seconds / 86400);
+      const hours = Math.floor(seconds / 3600) % 24;
+      const minutes = Math.floor(seconds / 60) % 60;
+      countdown.textContent = `${days}d · ${hours}h · ${minutes}m · ${seconds % 60}s`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
